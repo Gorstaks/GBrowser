@@ -270,7 +270,7 @@ Copyright (c) 2025 Gorstak. All rights reserved.
 
 ## Release and build dependencies
 
-- **Dependencies:** Windows, Python 3.13, `PyQt6`, `PyQt6-WebEngine`, `pywin32`, `pyinstaller`, and Inno Setup 6 (`ISCC.exe`). The workflow installs these packages and Inno Setup. No service API key is required.
+- **Dependencies:** Windows, Python 3.13, `PyQt6`, `PyQt6-WebEngine`, `pywin32`, `pyinstaller`, and Inno Setup 6 (`ISCC.exe`). Install the Python packages with `pip install PyQt6 PyQt6-WebEngine pywin32 pyinstaller` and install Inno Setup 6. No service API key is required.
 - **Version:** update the `VERSION` value in `build.bat` and the installer version in `GBrowser.iss` so they agree.
-- **Build:** run `build.bat` from the repository root. The workflow packages the PyInstaller output with Inno Setup.
+- **Build:** run `build.bat` from the repository root; it packages the PyInstaller output with Inno Setup.
 - **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> <path-to-GBrowser-installer.exe> --title "GBrowser <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the installer. Pushing code does not build or publish a release.
