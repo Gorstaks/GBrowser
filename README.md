@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="GBrowser.ico" alt="GBrowser Logo" width="96" height="96">
 </p>
 
@@ -25,7 +25,7 @@ GBrowser is a lightweight desktop web browser with a strong focus on **ad blocki
 
 Originally written in C# as **Ceprkac**, the browser has been fully ported to Python 3.13 using PyQt6 and PyQt6-WebEngine, and now tracks Ceprkac's feature set - password/payment/address auto-fill, save-password prompts, Google Lens right-click search, FedCM/One-Tap suppression, duplicate-tab, and default-browser registration - while gaining the flexibility of the Python ecosystem.
 
-> **Need H.264 / AAC (Discord embeds, many HTML5 players) on Windows?** Use [Ceprkac 0.7.0](https://github.com/CroatiaSecurity/Ceprkac) - the WebView2 edition. GBrowser's shipped Qt WebEngine does not include MPEG-LA proprietary codecs.
+> **Need H.264 / AAC (Discord embeds, many HTML5 players) on Windows?** Use [Ceprkac 0.7.0](https://github.com/Gorstaks/Ceprkac) - the WebView2 edition. GBrowser's shipped Qt WebEngine does not include MPEG-LA proprietary codecs.
 
 ---
 
@@ -267,3 +267,10 @@ Copyright (c) 2025 Gorstak. All rights reserved.
 <p align="center">
   Made with  and  by <strong>Gorstak</strong>
 </p>
+
+## Release and build dependencies
+
+- **Dependencies:** Windows, Python 3.13, `PyQt6`, `PyQt6-WebEngine`, `pywin32`, `pyinstaller`, and Inno Setup 6 (`ISCC.exe`). The workflow installs these packages and Inno Setup. No service API key is required.
+- **Version:** update the `VERSION` value in `build.bat` and the installer version in `GBrowser.iss` so they agree.
+- **Build:** run `build.bat` from the repository root. The workflow packages the PyInstaller output with Inno Setup.
+- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> <path-to-GBrowser-installer.exe> --title "GBrowser <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the installer. Pushing code does not build or publish a release.
