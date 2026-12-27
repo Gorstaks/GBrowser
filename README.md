@@ -1,44 +1,21 @@
-﻿<p align="center">
-  <img src="GBrowser.ico" alt="GBrowser Logo" width="96" height="96">
-</p>
+# GBrowser
 
-<h1 align="center"> GBrowser</h1>
+GBrowser is a Python desktop browser built with PyQt6 and Qt WebEngine. It adds tab management, filtering and a password manager to an embedded Chromium engine.
 
-<p align="center">
-  <strong>A full-featured, privacy-first web browser built with Python</strong><br>
-  <em>Ported from the original Ceprkac C# browser - now cross-platform with PyQt6</em>
-</p>
+**Before using it as your everyday browser**, check the engine version and how updates reach your installation. Built-in filter lists can miss trackers or break logins. Private browsing does not hide your IP address from websites. Saved credentials still depend on the security of your device and account.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/version-0.6.1-blue?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/python-3.13+-green?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/engine-Chromium%20(QtWebEngine)-orange?style=flat-square" alt="Engine">
-  <img src="https://img.shields.io/badge/license-proprietary-red?style=flat-square" alt="License">
-  <img src="https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Platform">
-</p>
-
----
-
-##  About
-
-GBrowser is a lightweight desktop web browser with a strong focus on **ad blocking** and **privacy**. It ships with a built-in ad blocker covering 300+ tracking and advertising domains, a password manager with encrypted storage, and a Chrome-style dark UI - all in a single Python file.
-
-Originally written in C# as **Ceprkac**, the browser has been fully ported to Python 3.13 using PyQt6 and PyQt6-WebEngine, and now tracks Ceprkac's feature set - password/payment/address auto-fill, save-password prompts, Google Lens right-click search, FedCM/One-Tap suppression, duplicate-tab, and default-browser registration - while gaining the flexibility of the Python ecosystem.
-
-> **Need H.264 / AAC (Discord embeds, many HTML5 players) on Windows?** Use [Ceprkac 0.7.0](https://github.com/Gorstaks/Ceprkac) - the WebView2 edition. GBrowser's shipped Qt WebEngine does not include MPEG-LA proprietary codecs.
-
----
+[Installation](#getting-started) · [Keyboard shortcuts](#keyboard-shortcuts) · [Technical details](#tech-stack)
 
 ##  Features
 
 ###  Privacy & Ad Blocking
 - **Built-in ad blocker** - blocks known ad/tracking domains at the network level via request interception
-- **Smart first-party detection** - same-site requests are never blocked, so Discord, Reddit, and login flows keep working
+- **Smart first-party detection** - the filter exempts same-site requests to reduce login failures
 - **GSecurity-Ad-Shield + Pac** - loads `GSecurity-Ad-Shield` blocklist/rules/scripts and `BlockAds.pac` host lists when those trees are next to the app
 - **DOM-level ad removal** - GSecurity cosmetic/generic/site scripts hide ad slots; GPT/DFP placeholders collapse so news sites do not leave empty bands
 - **YouTube-specific ad blocking** - dedicated blocker that skips video ads, removes overlay ads, and strips ad data from YouTube API responses
 - **Custom blocklist support** - load additional domains from `blocklist.txt`
-- **Whitelist system** - banking, auth, AI services, gaming platforms, and other essential sites are never blocked
+- **Whitelist system** - banking, auth, AI services, gaming platforms, and other essential sites have filter exceptions
 - **No full-page overlay scrubber** - aggressive overlay hiding was removed so login and video pages stay visible
 - **Injected-module cleaner** - the moment a DLL is mapped that is not under GBrowser's own tree, it is unloaded from this process and every child process (not from the rest of the system)
 
@@ -86,7 +63,7 @@ Originally written in C# as **Ceprkac**, the browser has been fully ported to Py
 - **Google One Tap / FedCM suppression** - the redundant "Continue with google.com" prompt is neutralised (only the FedCM `identity` path), which also stops the address-bar blink storm it caused on some pages
 - **Passkeys off** - WebAuthn/passkey prompts are disabled in the engine and dismissed in the page (FedCM suppression leaves passkeys and classic Credential Management untouched)
 - **Camera and microphone** - Chrome-style prompt: pick a device and allow this time, this visit, or always
-- **Auth domain whitelist** - login flows are never blocked by the ad blocker
+- **Auth domain whitelist** - login flows have filter exceptions by the ad blocker
 
 ###  Right-click Context Menu
 - **Image search** - right-click an image for **Google Lens** / reverse-image search (Bing / Yandex by URL for those engines), open the image in a new tab, or copy its address
@@ -273,4 +250,4 @@ Copyright (c) 2025 Gorstak. All rights reserved.
 - **Dependencies:** Windows, Python 3.13, `PyQt6`, `PyQt6-WebEngine`, `pywin32`, `pyinstaller`, and Inno Setup 6 (`ISCC.exe`). Install the Python packages with `pip install PyQt6 PyQt6-WebEngine pywin32 pyinstaller` and install Inno Setup 6. No service API key is required.
 - **Version:** update the `VERSION` value in `build.bat` and the installer version in `GBrowser.iss` so they agree.
 - **Build:** run `build.bat` from the repository root; it packages the PyInstaller output with Inno Setup.
-- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> <path-to-GBrowser-installer.exe> --title "GBrowser <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the installer. Pushing code does not build or publish a release.
+- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> <path-to-GBrowser-installer.exe> --title "GBrowser <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the installer. Check workflow triggers before publishing manually.
