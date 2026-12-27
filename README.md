@@ -6,6 +6,18 @@ GBrowser is a Python desktop browser built with PyQt6 and Qt WebEngine. It adds 
 
 [Installation](#getting-started) · [Keyboard shortcuts](#keyboard-shortcuts) · [Technical details](#tech-stack)
 
+## Install
+
+Download the latest version from [GitHub Releases](https://github.com/Gorstaks/GBrowser/releases/latest), or install it with a package manager.
+
+```powershell
+# Scoop
+scoop bucket add gorstaks https://github.com/Gorstaks/scoop-bucket
+scoop install gorstaks/gbrowser
+```
+
+Update with `scoop update gorstaks/gbrowser`.
+
 ##  Features
 
 ###  Privacy & Ad Blocking
